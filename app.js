@@ -55,7 +55,7 @@ async function main() {
 
   let entries;
   try {
-    const response = await fetch('data.json');
+    const response = await fetch('data.json', { cache: 'no-store' }); // nie eine alte Auslosung aus dem Browser-Cache nehmen
     entries = await response.json();
   } catch {
     showError('Die Wichtel-Daten konnten nicht geladen werden.');
